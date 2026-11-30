@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% with messages = get_flashed_messages(with_categories=true) %}<!--Flash messages  -->
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+
+<div class="corpoSite">
+    
+    <h1 class="titulo">Realize seu Cadastro</h1>
+        <h2 class="subTitulo">Preencha os campos com cuidado</h2>
+        <hr>
+        <div class="col-md-4">
+            <form action="{{url_for('cadastro')}}" method="POST" >
+                <label class="abel">Informe seu nome completo</label><br>
+                <input class="inp" type="text" name="nome" placeholder="Nome" required><br>
+                <label class="abel">Informe um endereço de email válido </label><br>
+                <input class="inp" type="email" name="email" placeholder="emailexemplo@outlook.com" required><br>
+                <label class="abel">Informe uma senha</label><br>
+                <input class="inp" type="password" name="senha" placeholder="Lembre bem" required><br>
+                <label class="abel">Informe a senha novamente</label><br>
+                <input class="inp" type="password" name="senha2" placeholder="Lembre bem" required><br>
+                
+                <h6>Ja possui conta? <a href="{{url_for('login')}}">Então logue!!!</a></h6>
+
+                <input class="button" type="submit" value="Registrar novo usuario">
+                
+            </form>
+        </div>
+</div>
+
+{% endblock content %}

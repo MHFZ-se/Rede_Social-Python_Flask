@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<div class="corpoSite">
+    <a href='{{url_for("postar")}}'>Faça seu proprio post!!!</a>
+    {% if posts %}
+    {% for post in posts%}
+        <div class="card-col-md">
+
+        </div>
+    {% endfor %}
+    {% endif %}
+</div>
+
+{% endblock content %}

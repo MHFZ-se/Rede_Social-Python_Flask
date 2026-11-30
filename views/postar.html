@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% with messages = get_flashed_messages(with_categories=true) %}<!--Flash messages  -->
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+<div class="corpoSite">
+    <h1 class="titulo">Faça um Post</h1>
+        <h2 class="subTitulo">e participe da comunidade!</h2>
+        <hr>
+        <div class="col-md-4">
+            <form action="{{url_for('postar')}}" method="POST" enctype="multipart/form-data">
+                <label class="abel">Imagem de arquivo compatível</label><br>
+                <input type="file" name="file" placeholder="png, jpg, jpeg ou gif" required>
+                <label class="abel">Legenda para o post</label><br>
+                <input type="text" name="legenda" placeholder="Opocional"><br>
+                <input class="button" type="submit" value="Registrar novo usuario">
+                
+            </form>
+        </div>
+</div>
+
+{% endblock content %}

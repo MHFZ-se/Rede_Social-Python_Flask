@@ -1,0 +1,2 @@
+cada pasta representa um tipo de controller, na que tem as rotas cada arquivo representa uma funcionalidade/tema, login e sessão, interação, blog etc
+ 

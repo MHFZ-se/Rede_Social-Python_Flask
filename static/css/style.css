@@ -1,0 +1,30 @@
+.corpoSite{
+    background-color: rgb(194, 61, 0);
+    min-height: 850px;
+    width: 70%;
+    align-self: center;
+}
+
+
+main{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.navbar-auth {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+}
+
+.navbar-auth a {
+    color: black;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.navbar-auth a:hover {
+    color: blue;
+}

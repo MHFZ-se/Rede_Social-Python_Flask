@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% with messages = get_flashed_messages(with_categories=true) %}<!--Flash messages  -->
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="corpoSite">
+        <h1 class="titulo">Pagína de Login</h1>
+        <h2 class="subTitulo">Faça o Login</h2>
+            <hr>
+        <div class="col-md-4">
+        <form action="{{url_for('login')}}" method="post">
+            <label for="name">Email:</label>
+            <input type="email" name="email" placeholder="Insira o email" class="form-control" required>
+            <label for="name">Senha:</label>
+            <input type="password" name="senha" placeholder="Insira a senha" class="form-control" required>
+            <h6>Não possui conta? <a href="{{url_for('cadastro')}}">Cadastre-se agora!!!</a></h6>
+            <!-- <label for="name">IP:</label>
+            <input type="text" name="ip" placeholder="Insira o IP do dispositivo" class="form-control" required> -->
+            <br>
+            <input type="submit" value="Logar" class="button">
+            <!-- <input type="reset" value="Limpar" class="btn btn-outline-danger"> -->
+        </form>
+        
+        </div>
+    </div><!--corpo sites  -->
+{% endblock content %}

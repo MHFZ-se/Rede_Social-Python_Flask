@@ -1,0 +1,12 @@
+Este é um projeto desenvolvido usando o framework python flask
+
+As blibliotescas usadas neste projeto são: 
+flask-sqlalchemy 
+flask-socketio 
+werkzeug
+
+comando para instalação de dependencias:
+py -3.12 -m pip install flask flask-sqlalchemy flask-socketio werkzeug
+
+para rodar o projeto:
+py -3.12 app.py
