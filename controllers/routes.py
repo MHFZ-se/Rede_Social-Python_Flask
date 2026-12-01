@@ -1,4 +1,4 @@
-from flask import render_template, request, redirect, url_for, flash, session, jsonify, send_file
+from flask import render_template, request, redirect, url_for, flash, session, jsonify, send_file, g
 from models.database import *
 from markupsafe import Markup
 from datetime import datetime
@@ -12,7 +12,6 @@ import uuid
 
 def init_app(app):
 
-    @app.before_request# isto é uma função middleware que é executada entre a requisição e a resposta
     def check_auth():
         rotasPermitidas = ["home", "login", "cadastro", "static"]
         # Libera arquivos estáticos
@@ -25,6 +24,15 @@ def init_app(app):
         # Se o usuário estiver tentando acessar um rota protegida sem estar autenticado
         if "idLogado" not in session:
             return redirect(url_for("login"))
+    #middleware responsavel por chamar a rota da foto de perfil se existir 
+    
+    @app.context_processor
+    def carregarUsuario():
+        if "idLogado" in session:
+            usuario = Usuario.query.get(session["idLogado"])
+            return dict(usuarioLogado=usuario)
+
+        return dict(usuarioLogado=None)
         
     @app.route('/')
     def home():
@@ -91,29 +99,73 @@ def init_app(app):
     
     @app.route('/chat')#bate papo em tempo real
     def chat():
-        return render_template('chat.html')
+        return render_template('chat.html', nickname=session.get('emailLogado'))
     
 
-    @app.route('/feed', methods=["GET", "POST"])#apenas vizualização de posts
+    @app.route('/feed')
     def feed():
-        posts =  Post.query.filter_by().all()
-        return render_template('feed.html', posts = posts)
+        posts = Post.query.order_by(Post.data_criacao.desc()).all()
+        usuarios = Usuario.query.all()
+
+        usuarios_por_id = {usuario.id: usuario for usuario in usuarios}
+
+        return render_template('feed.html', posts=posts, usuarios=usuarios, usuarios_por_id=usuarios_por_id)
     
-    @app.route('/feed/postar')#envio de imagem, deixar por ultimo, melhor não , o chat parece mais complicado
+    @app.route('/feed/postar', methods=["GET", "POST"])#envio de imagem, deixar por ultimo, melhor não , o chat parece mais complicado
     def postar():
-        
+        if request.method == "POST":
+            legenda = request.form["legenda"]
+            arquivo = request.files["file"]
+            nomeImagem = str(uuid.uuid4())
+            
+            postagem = Post(
+                idAutor = session["idLogado"],
+                imagem = nomeImagem,
+                legenda = legenda,
+                data_criacao = datetime.now()
+            )
+
+            arquivo.save(os.path.join(app.config['UPLOAD_FOLDER'], nomeImagem))
+            db.session.add(postagem)
+            db.session.commit()
         return render_template("postar.html")
     
     
-    @app.route('/excluir')
+    @app.route('/excluir', methods=["GET", "POST"])
     def excluirPostagem():
-        return
-
+        if request.method == "POST":
+            idPost = request.args.get('id')
+            post = Post.query.get(idPost)
+            if post and post.idAutor == session.get('idLogado'):
+                db.session.delete(post)
+                db.session.commit()    
+                flash("Publicação excluída com sucesso!", "success")
+                return redirect(url_for('feed'))
+            else:
+                flash("Publicação não encontrada ou você não tem permissão.", "danger")
+        return redirect(url_for("feed"))
     @app.route('/logout')
     def logout():
         session.clear()
-
+        flash("Seção encerrada", "succsess")
         
         return redirect(url_for('login'))
-        
     
+    @app.route('/perfil', methods=["GET", "POST"])
+    def perfil():
+        if request.method == "POST":
+            arquivo = request.files["file"]
+            if arquivo and arquivo.filename:
+                nomeIcone = str(uuid.uuid4()) + os.path.splitext(arquivo.filename)[1]
+
+                arquivo.save(os.path.join(app.config['UPLOAD_FOLDER'], nomeIcone))
+
+                usuario = Usuario.query.get(session['idLogado'])
+                usuario.rotaFotoDePerfil = nomeIcone
+
+                db.session.commit()
+
+                flash("Foto de perfil atualizada!", "success")
+                return redirect(url_for("feed"))
+
+        return render_template("fotoPerfil.html")

@@ -4,14 +4,79 @@
 
 
 <div class="corpoSite">
-    <a href='{{url_for("postar")}}'>Faça seu proprio post!!!</a>
-    {% if posts %}
-    {% for post in posts%}
-        <div class="card-col-md">
+    
+    <div class="feed-container">
 
+    <h1 class="titulo">Feed</h1>
+
+    {% for post in posts %}
+
+        {% set autor = usuarios_por_id.get(post.idAutor) %}
+        <!-- set é uma funcionalidade do jinja2 que permite encurtar certo trecho, oque ele faz é substituirum termo por outro,
+          tornando a abstração para linguafgem humana mais simples -->
+        {% set meuPost = post.idAutor == session.get('idLogado') %}
+        <div class="post-container {% if meuPost %}meu-post{% else %}outro-post{% endif %}">
+            <!-- Cabeçalho -->
+            <div class="post-header">
+                <div class="post-usuario">
+                    {% if autor and autor.rotaFotoDePerfil %}
+                        <img src="{{ url_for('static', filename='uploads/' ~ autor.rotaFotoDePerfil) }}" class="post-avatar" alt="Foto de perfil">
+                    {% else %}
+                        <i class="bi bi-person-circle post-avatar-icon"></i>
+                    {% endif %}
+                    <span class="post-nome">
+                        {{ autor.nome if autor else 'Usuário desconhecido' }}
+                    </span>
+                </div>
+                {% if meuPost %}
+                    <div class="dropdown">
+                        <button class="post-opcoes" type="button" data-bs-toggle="dropdown" aria-expanded="false" >
+                            <i class="bi bi-three-dots"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <form action="{{ url_for('excluirPostagem', id=post.id) }}" method="POST" 
+                                onsubmit="return confirm('Tem certeza que deseja excluir esta publicação?')">
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        <i class="bi bi-trash"></i>
+                                        Excluir publicação
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                {% endif %}
+            </div>
+            <!-- Conteúdo da publicação -->
+            <div class="post-conteudo">
+                <img
+                    src="{{ url_for('static', filename='uploads/' ~ post.imagem) }}" class="post-imagem" alt="Imagem da publicação" >
+                {% if post.legenda %}
+                    <p class="post-legenda">{{ post.legenda }}</p>
+                {% endif %}
+            </div>
+            <!-- Rodapé -->
+            <div class="post-footer">
+                <div class="post-acoes">
+                    <button type="button" class="post-botao">
+                        <i class="bi bi-heart"></i>
+                        Curtir
+                    </button>
+                    <button type="button" class="post-botao">
+                        <i class="bi bi-repeat"></i>
+                        Republicar
+                    </button>
+                </div>
+                <span class="post-data">
+                    {{ post.data_criacao.strftime('%d/%m/%Y às %H:%M') }}
+                </span>
+            </div>
         </div>
+    {% else %}
+        <p class="feed-vazio">Ainda não existem publicações.</p>
     {% endfor %}
-    {% endif %}
+
+</div>
 </div>
 
 {% endblock content %}

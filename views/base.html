@@ -18,7 +18,7 @@
     <div class="container-fluid">
         <!-- logo do site aqui -->
          <img src="{{url_for('static', filename='/imgs/radyusLogo.png')}}" alt="Logo" width="64px">
-        <a class="navbar-brand" href="/">Radyus .cpm</a>
+        <a class="navbar-brand" href="/">Radyus .com</a>
         
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
@@ -32,17 +32,23 @@
             <a class="nav-link active" href="{{url_for('home')}}">Início</a>
         </li>
 
-        <li class="nav-item">
+        <!-- <li class="nav-item">
             <a class="nav-link active" href="{{url_for('cadastro')}}">Cadastro</a>
         </li>
 
         <li class="nav-item">
             <a class="nav-link active" href="{{url_for('login')}}">Login</a>
-        </li>
+        </li> -->
     
         {% if session.get('idLogado') %}<!--Quando o usuario logar:  -->
         <li class="nav-item">
             <a class="nav-link active" href="{{url_for('feed')}}">Feed de postagens</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link active" href="{{url_for('chat')}}">Chat em tempo real</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link active" href="{{url_for('postar')}}">Faça seu post</a>
         </li>
         {% endif %}
     </ul>
@@ -58,12 +64,10 @@
                aria-expanded="false">
 
                 <span class="navbar-avatar">
-                    {% if usuario_logado and usuario_logado.rota_foto_perfil %}
-                        <img src="{{ url_for('static', filename='uploads/' ~ usuario_logado.rota_foto_perfil) }}"
-                             alt="Foto de perfil"
-                             class="foto-perfil-navbar">
+                    {% if usuarioLogado and usuarioLogado.rotaFotoDePerfil %}
+                        <img src="{{ url_for('static', filename='uploads/' ~ usuarioLogado.rotaFotoDePerfil) }}" class="fotoPerfil">
                     {% else %}
-                        <i class="bi bi-person-circle icone-perfil"></i>
+                        <i class="bi bi-person-circle"></i>
                     {% endif %}
                 </span>
 
@@ -77,6 +81,10 @@
                     <a class="dropdown-item sair" href="{{ url_for('logout') }}">
                         <i class="bi bi-box-arrow-right"></i>
                         Sair
+                    </a>
+                    <a class="dropdown-item sair" href="{{ url_for('perfil') }}">
+                        <i class="bi bi-box-arrow-right"></i>
+                        Mudar foto de perfil
                     </a>
                 </li>
             </ul>

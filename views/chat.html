@@ -2,8 +2,57 @@
 
 {% block content %}
 
-<div class="corpoSite">
-    
-</div>
+    <div class="corpoSite">
+        <div class="chatCorpo">
+        <h1 class="text-center">Chat os nossos ouvintes</h1>
+            <hr/>
+            <div class="chat" id="chat"><!--Mensagens aqui--> </div>
+            <hr/>
+            <input type="text" id="msg" class="form-control" placeholder="Digite sua mensagem..." />
+            <!-- Botão -->
+            <button onclick="sendMsg()" class="btn btn-primary btn-lg w-100 mt-2">
+                Enviar
+            </button>
+        </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" crossorigin="anonymous" ></script>
+
+    <!-- Script de chat -->
+    <script>
+    const nickname = "{{ nickname }}";
+    const socket = io();
+
+    socket.on("connect", () => {
+        socket.emit("join", { nickname: nickname });
+    });
+
+    socket.on("join", (data) => {
+        const chat = document.getElementById("chat");
+        const p = document.createElement("p");
+        p.innerHTML = `<strong>${data.nickname}</strong> entrou no chat.`;
+        chat.append(p);
+    });
+
+    socket.on("showmsg", (data) => {
+        const chat = document.getElementById("chat");
+        const p = document.createElement("p");
+        p.innerHTML = `<strong>${data.nickname}</strong>: ${data.msg}`;
+        chat.append(p);
+    });
+
+    function sendMsg() {
+        const msgInput = document.getElementById("msg");
+        const sentMsg = msgInput.value;
+        if (!sentMsg.trim()) return;
+        socket.emit("msg", { msg: sentMsg, nickname: nickname });
+        msgInput.value = "";
+    }
+
+    document.getElementById("msg").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") sendMsg();
+    });
+    </script>
 
 {% endblock content %}

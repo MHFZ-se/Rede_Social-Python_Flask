@@ -17,10 +17,10 @@
         <div class="col-md-4">
             <form action="{{url_for('postar')}}" method="POST" enctype="multipart/form-data">
                 <label class="abel">Imagem de arquivo compatível</label><br>
-                <input type="file" name="file" placeholder="png, jpg, jpeg ou gif" required>
+                <input type="file" name="file" accept=".png,.jpg,.jpeg,.gif" required>
                 <label class="abel">Legenda para o post</label><br>
-                <input type="text" name="legenda" placeholder="Opocional"><br>
-                <input class="button" type="submit" value="Registrar novo usuario">
+                <input type="text" name="legenda" placeholder="Opocional" maxlength="255"><br>
+                <input class="button" type="submit" value="Enviar">
                 
             </form>
         </div>

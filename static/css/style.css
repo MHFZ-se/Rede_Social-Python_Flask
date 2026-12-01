@@ -28,3 +28,142 @@ main{
 .navbar-auth a:hover {
     color: blue;
 }
+
+
+/* Área geral do feed */
+.feed-container {
+    width: 70%;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+/* Card de publicação */
+.post-container {
+    width: 80%;
+    margin-bottom: 30px;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Publicações próprias à esquerda */
+.meu-post {
+    margin-left: auto;
+    margin-right: 0;
+    background-color: #e8f5e9;
+}
+
+/* Publicações de outros usuários à esquerda */
+.outro-post {
+    margin-right: auto;
+    margin-left: 0;
+    background-color: #ffffff;
+}
+
+/* Cabeçalho */
+.post-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.post-usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.post-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.post-avatar-icon {
+    font-size: 42px;
+}
+
+.post-nome {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* Menu de opções */
+.post-opcoes {
+    border: none;
+    background: transparent;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* Imagem */
+.post-imagem {
+    width: 100%;
+    max-height: 550px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Legenda */
+.post-legenda {
+    margin-top: 12px;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Rodapé */
+.post-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.post-acoes {
+    display: flex;
+    gap: 15px;
+}
+
+.post-botao {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.post-botao:hover {
+    color: #1976d2;
+}
+
+.post-data {
+    font-size: 12px;
+    color: #666;
+}
+
+.feed-vazio {
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* Adaptação para celulares */
+@media (max-width: 768px) {
+    .feed-container {
+        width: 95%;
+    }
+
+    .post-container {
+        width: 100%;
+    }
+}
+.chatCorpo{}
+.fotoPerfil {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
